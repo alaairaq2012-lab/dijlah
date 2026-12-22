@@ -1,1 +1,407 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no" />
+  <title>دجلة | كروبك الخاص</title>
+  <meta name="theme-color" content="#0B0A14" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root{--bg:#0B0A14;--gd:#D4AF37;--pp:#8B5CF6;--pk:#F472B6;--gl:rgba(255,255,255,.06);--br:rgba(212,175,55,.28);--tx:#f8fafc;--mt:#94a3b8}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Cairo',sans-serif;background:radial-gradient(circle at top,#1c1635,#0B0A14 68%);color:var(--tx);min-height:100vh}
+    .scr{display:none;min-height:100vh;flex-direction:column}.scr.on{display:flex}
+    .w{width:min(540px,94%);margin:0 auto;padding:14px 0;flex:1;display:flex;flex-direction:column;gap:12px}
+    .glass{background:var(--gl);backdrop-filter:blur(14px);border:1px solid var(--br);border-radius:20px;padding:16px;box-shadow:0 8px 28px rgba(0,0,0,.45)}
+    .logo{font-size:2.7rem;font-weight:900;text-align:center;background:linear-gradient(135deg,#fde047,#D4AF37,#F472B6);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(212,175,55,.45))}
+    .sub{text-align:center;color:var(--mt);font-size:.88rem;font-weight:700}
+    .inp{width:100%;padding:11px 13px;border-radius:14px;border:1px solid rgba(255,255,255,.16);background:rgba(15,13,28,.88);color:#fff;font-family:inherit;margin-bottom:9px;outline:none}
+    .inp:focus{border-color:var(--gd);box-shadow:0 0 12px rgba(212,175,55,.25)}
+    .btn{width:100%;padding:11px;border:none;border-radius:14px;font-family:inherit;font-weight:800;font-size:.94rem;cursor:pointer;color:#0B0A14;background:linear-gradient(135deg,#fde047,#D4AF37);box-shadow:0 4px 16px rgba(212,175,55,.28)}
+    .bpp{background:linear-gradient(135deg,var(--pp),var(--pk));color:#fff;box-shadow:0 4px 16px rgba(139,92,246,.35)}
+    .bsm{width:auto;padding:6px 11px;font-size:.78rem;border-radius:10px}
+    .bo{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.22);box-shadow:none}
+    .br{background:rgba(239,68,68,.2);color:#fca5a5;border:1px solid #ef4444;box-shadow:none}
+    .sw{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:rgba(255,255,255,.05);padding:5px;border-radius:14px;margin-bottom:12px}
+    .sw button{padding:8px;border:none;border-radius:11px;font-family:inherit;font-weight:800;cursor:pointer;background:transparent;color:var(--mt)}
+    .sw button.on{background:linear-gradient(135deg,var(--gd),#f59e0b);color:#0B0A14}
+    .hdr{position:sticky;top:0;z-index:20;background:rgba(11,10,20,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--br);padding:10px 4%;display:flex;justify-content:space-between;align-items:center;gap:8px}
+    .cnt{background:var(--pk);color:#fff;font-size:.72rem;padding:1px 7px;border-radius:999px;font-weight:900}
+    .av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--pp),var(--gd));display:grid;place-items:center;font-weight:900;color:#fff;flex-shrink:0}
+    .bdg{font-size:.7rem;padding:2px 8px;border-radius:999px;font-weight:800;box-shadow:0 0 10px rgba(212,175,55,.35)}
+    .b-own{background:linear-gradient(135deg,#fde047,#D4AF37);color:#0B0A14}.b-adm{background:linear-gradient(135deg,var(--pp),var(--pk));color:#fff}.b-mut{background:#ef4444;color:#fff}
+    .chat{flex:1;overflow-y:auto;padding:12px 4% 88px;display:flex;flex-direction:column;gap:10px}
+    .msg{max-width:82%;padding:10px 13px;border-radius:18px;position:relative;cursor:pointer;word-wrap:break-word}
+    .me{align-self:flex-start;background:linear-gradient(135deg,rgba(139,92,246,.85),rgba(244,114,182,.75));border-bottom-right-radius:5px;box-shadow:0 4px 14px rgba(139,92,246,.25)}
+    .ot{align-self:flex-end;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-bottom-left-radius:5px}
+    .qt{background:rgba(0,0,0,.32);border-right:3px solid var(--gd);padding:5px 8px;border-radius:8px;font-size:.76rem;color:#e2e8f0;margin-bottom:5px}
+    .mimg{max-width:100%;max-height:240px;border-radius:12px;margin-top:6px;display:block}
+    .rxbar{display:flex;gap:4px;flex-wrap:wrap;margin-top:5px}.rx{background:rgba(255,255,255,.12);padding:2px 7px;border-radius:999px;font-size:.72rem;border:1px solid rgba(255,255,255,.15)}
+    .bar{position:fixed;bottom:0;left:0;right:0;background:rgba(11,10,20,.94);border-top:1px solid var(--br);padding:8px 4%;z-index:30}
+    .bar-in{max-width:540px;margin:0 auto;display:flex;gap:7px;align-items:center}
+    .cbtn{width:42px;height:42px;border-radius:50%;border:none;display:grid;place-items:center;cursor:pointer;flex-shrink:0;font-size:1.1rem}
+    .row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:14px;margin-bottom:8px}
+    .sgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.st{background:rgba(255,255,255,.05);border:1px solid var(--br);border-radius:14px;padding:12px;text-align:center}
+    .st b{font-size:1.4rem;color:var(--gd);display:block}
+    .rights{text-align:center;font-size:.8rem;font-weight:800;background:linear-gradient(135deg,#fde047,#D4AF37,#F472B6);-webkit-background-clip:text;color:transparent;padding:8px 0}
+    .pulse{animation:pls 1.6s infinite}@keyframes pls{0%,100%{opacity:1}50%{opacity:.55}}
+    .actpop{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;z-index:99;padding:16px}
+    .actpop.on{display:flex}
+    .tst{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:var(--gd);color:#0B0A14;padding:9px 16px;border-radius:999px;font-weight:800;display:none;z-index:120}
+    .tst.on{display:block}
+    .err{color:#fca5a5;font-size:.84rem;font-weight:700;margin-top:6px;text-align:center}
+    .hide{display:none!important}
+  </style>
+</head>
+<body>
 
+  <section id="s1" class="scr on">
+    <div class="w" style="justify-content:center">
+      <div class="logo">دجلة</div>
+      <div class="sub">كروبك الخاص، أنت تتحكم بمنو يدخل وشنو ينكتب</div>
+      <div id="invNote" class="glass hide" style="text-align:center;border-color:var(--pk);color:#fbcfe8">سوّي حساب حتى ترسل طلب الانضمام للكروب</div>
+      <div class="glass">
+        <div class="sw"><button id="tIn" class="on" onclick="authMode(0)">تسجيل دخول</button><button id="tUp" onclick="authMode(1)">حساب جديد</button></div>
+        <form id="aForm">
+          <div id="upF" class="hide">
+            <input id="aName" class="inp" placeholder="الاسم الكامل" />
+            <input id="aPhone" class="inp" type="tel" placeholder="رقم الهاتف (0770...)" />
+          </div>
+          <input id="aMail" class="inp" type="email" required placeholder="البريد الإلكتروني (Gmail)" />
+          <input id="aPass" class="inp" type="password" required placeholder="كلمة السر (6 خانات أو أكثر)" />
+          <button id="aBtn" class="btn">دخول</button>
+          <div id="aErr" class="err"></div>
+        </form>
+      </div>
+      <div class="rights">إدارة وبرمجة وتطوير_علاء الجابري</div>
+    </div>
+  </section>
+
+  <section id="s2" class="scr">
+    <div class="hdr"><strong>دجلة — الانضمام</strong><button class="btn bsm br" onclick="logout()">خروج</button></div>
+    <div class="w" style="justify-content:center">
+      <div id="jCreate" class="glass hide">
+        <h3 style="color:var(--gd);margin-bottom:8px">👑 أنت أول عضو! أنشئ كروبك</h3>
+        <input id="gNameIn" class="inp" value="دجلة" placeholder="اسم الكروب" />
+        <button class="btn" onclick="createGrp()">أنشئ الكروب وصير المالك</button>
+      </div>
+      <div id="jInv" class="glass hide" style="text-align:center">
+        <h3 id="jInvTxt" style="color:var(--gd);margin-bottom:12px"></h3>
+        <div style="display:flex;gap:8px"><button class="btn" onclick="ansInv(true)">قبول</button><button class="btn br" onclick="ansInv(false)">رفض</button></div>
+      </div>
+      <div id="jReq" class="glass hide" style="text-align:center">
+        <h3 style="margin-bottom:10px">الانضمام إلى <span id="jGName" style="color:var(--gd)">دجلة</span></h3>
+        <p id="reqSt" class="pulse" style="margin-bottom:12px;color:#fbcfe8;font-weight:800"></p>
+        <button id="reqBtn" class="btn bpp" onclick="sendReq()">إرسال طلب انضمام</button>
+      </div>
+      <div class="rights">إدارة وبرمجة وتطوير_علاء الجابري</div>
+    </div>
+  </section>
+
+  <section id="s3" class="scr">
+    <div class="hdr">
+      <div onclick="go('s4')" style="cursor:pointer">
+        <strong id="cGName" style="color:var(--gd);font-size:1.1rem">دجلة</strong>
+        <div style="font-size:.76rem;color:var(--mt)"><span id="cMCnt">0</span> عضو • اضغط للمعلومات <span id="reqBdg" class="cnt hide">0</span></div>
+      </div>
+      <button class="btn bsm bo" onclick="go('s4')">ℹ️ الكروب</button>
+    </div>
+    <div id="chatBox" class="chat"></div>
+    <div class="bar">
+      <div id="rplBar" class="qt hide" style="max-width:540px;margin:0 auto 6px;display:flex;justify-content:space-between">
+        <span id="rplTxt"></span><b onclick="clrRpl()" style="cursor:pointer;color:var(--gd)">✕</b>
+      </div>
+      <div id="mBar" class="bar-in">
+        <label class="cbtn" style="background:rgba(255,255,255,.1)">📷<input id="mImg" type="file" accept="image/*" hidden /></label>
+        <input id="mTxt" class="inp" style="margin:0;flex:1" placeholder="اكتب رسالتك..." />
+        <button class="cbtn bpp" onclick="sendMsg()">➤</button>
+      </div>
+      <div id="mutedBar" class="hide" style="text-align:center;color:#fca5a5;font-weight:800">🔇 المشرفين كتموك عن الإرسال</div>
+    </div>
+  </section>
+
+  <section id="s4" class="scr">
+    <div class="hdr"><button class="btn bsm bo" onclick="go('s3')">← رجوع</button><strong>معلومات الكروب</strong><button class="btn bsm br" onclick="logout()">خروج</button></div>
+    <div class="w">
+      <div class="glass" style="background:linear-gradient(135deg,rgba(139,92,246,.35),rgba(212,175,55,.22));text-align:center">
+        <h2 id="iGName" style="color:var(--gd)">دجلة</h2>
+        <small style="color:#e2e8f0">كروبك الخاص — محادثة جماعية محمية</small>
+      </div>
+      <div class="glass">
+        <h4 style="color:var(--gd);margin-bottom:8px">🔗 رابط دعوة للفيس وماسنجر</h4>
+        <div style="display:flex;gap:8px"><button class="btn bpp" onclick="shareLink()">مشاركة</button><button class="btn bo" onclick="copyLink()">نسخ الرابط</button></div>
+      </div>
+      <div id="modTools" class="hide" style="display:grid;gap:12px">
+        <div class="glass">
+          <h4 style="color:var(--gd);margin-bottom:8px">➕ دعوة عضو برقم الهاتف</h4>
+          <input id="invName" class="inp" placeholder="اسم الشخص" />
+          <input id="invPh" class="inp" type="tel" placeholder="رقم الهاتف (0770...)" />
+          <button class="btn" onclick="sendInv()">إرسال دعوة</button>
+        </div>
+        <div class="glass"><h4 style="color:var(--pk);margin-bottom:8px">📩 طلبات الانضمام</h4><div id="reqsUI"></div></div>
+      </div>
+      <div class="glass"><h4 style="color:var(--gd);margin-bottom:8px">👥 الأعضاء</h4><div id="memsUI"></div></div>
+      <button id="goAdmBtn" class="btn bpp hide" onclick="go('s5')">🔐 لوحة الإدارة (للمالك فقط)</button>
+      <div class="rights">إدارة وبرمجة وتطوير_علاء الجابري</div>
+    </div>
+  </section>
+
+  <section id="s5" class="scr">
+    <div class="hdr"><button class="btn bsm bo" onclick="go('s4')">← رجوع</button><strong>🔐 لوحة الإدارة</strong><span></span></div>
+    <div class="w">
+      <div id="pinLock" class="glass">
+        <h3 id="pinTitle" style="color:var(--gd);margin-bottom:10px;text-align:center">الرمز السري للوحة</h3>
+        <input id="pinIn" class="inp" type="password" placeholder="أدخل الرمز السري" />
+        <button class="btn" onclick="unlockAdm()">فتح اللوحة</button>
+        <div id="pinErr" class="err"></div>
+      </div>
+      <div id="admUI" class="hide" style="display:grid;gap:12px">
+        <div class="sgrid">
+          <div class="st"><b id="stM">0</b><small>الأعضاء</small></div>
+          <div class="st"><b id="stA">0</b><small>المشرفين</small></div>
+          <div class="st"><b id="stR">0</b><small>طلبات معلقة</small></div>
+          <div class="st"><b id="stT">0</b><small>رسائل اليوم</small></div>
+        </div>
+        <div class="glass">
+          <h4 style="color:var(--gd);margin-bottom:8px">⚙️ إعدادات الكروب</h4>
+          <input id="newGName" class="inp" placeholder="اسم الكروب الجديد" />
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn bsm" onclick="saveGName()">حفظ الاسم</button>
+            <button class="btn bsm bpp" onclick="regenCode()">رابط دعوة جديد</button>
+            <button class="btn bsm br" onclick="clrInvs()">إلغاء الدعوات المعلقة</button>
+          </div>
+          <hr style="border-color:var(--br);margin:12px 0" />
+          <input id="newPin" class="inp" type="password" placeholder="رمز سري جديد" />
+          <button class="btn bsm bo" onclick="chgPin()">تغيير الرمز السري</button>
+        </div>
+        <div class="glass"><h4 style="color:var(--gd);margin-bottom:8px">🛡️ تعيين / إزالة مشرفين</h4><div id="admMems"></div></div>
+      </div>
+      <div class="rights" style="font-size:.95rem">إدارة وبرمجة وتطوير_علاء الجابري</div>
+    </div>
+  </section>
+
+  <div id="actPop" class="actpop" onclick="if(event.target===this)this.classList.remove('on')">
+    <div class="glass" style="width:min(340px,100%);text-align:center">
+      <div style="display:flex;justify-content:space-around;font-size:1.5rem;margin-bottom:12px" id="emoRow"></div>
+      <div style="display:grid;gap:8px">
+        <button class="btn bsm" onclick="doReply()">↩️ رد على الرسالة</button>
+        <button class="btn bsm bo" onclick="doCopy()">📋 نسخ النص</button>
+        <button id="delMBtn" class="btn bsm br hide" onclick="doDel()">🗑️ حذف الرسالة</button>
+      </div>
+    </div>
+  </div>
+  <div id="tst" class="tst"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, addDoc, collection, onSnapshot, query, orderBy, getDocs, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    const app = initializeApp({apiKey:"AIzaSyADMBcNAELrAplKtFoj7ay5Wg5GpGpfiSY",authDomain:"iraq-medical.firebaseapp.com",projectId:"iraq-medical",storageBucket:"iraq-medical.firebasestorage.app",messagingSenderId:"907624796996",appId:"1:907624796996:web:69c3f381c66312168a7d11"});
+    const auth = getAuth(app), db = getFirestore(app);
+    const $ = id => document.getElementById(id);
+    const esc = s => String(s||"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+    const toast = m => {const t=$("tst");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),2600);};
+    const sha = async s => {const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");};
+
+    const joinCode = new URLSearchParams(location.search).get("join")||"";
+    if(joinCode) $("invNote").classList.remove("hide");
+
+    let isUp=false, me=null, myMem=null, grp=null, mems={}, msgs=[], rxs={}, reqs=[], selMsg=null, replyTo=null, unsub=[];
+    window.go = id => {document.querySelectorAll(".scr").forEach(s=>s.classList.remove("on"));$(id).classList.add("on");};
+    window.authMode = m => {isUp=!!m;$("tIn").classList.toggle("on",!isUp);$("tUp").classList.toggle("on",isUp);$("upF").classList.toggle("hide",!isUp);$("aBtn").textContent=isUp?"إنشاء حساب":"دخول";};
+    window.logout = () => {unsub.forEach(u=>u());unsub=[];signOut(auth);};
+
+    $("aForm").onsubmit = async e => {
+      e.preventDefault(); $("aErr").textContent="";
+      try{
+        if(isUp){
+          const nm=$("aName").value.trim(), ph=$("aPhone").value.trim().replace(/\s+/g,"");
+          if(!nm||!ph) return $("aErr").textContent="اكتب الاسم ورقم الهاتف";
+          const cred = await createUserWithEmailAndPassword(auth,$("aMail").value.trim(),$("aPass").value);
+          localStorage.setItem("dijlah_prof_"+cred.user.uid, JSON.stringify({name:nm,phone:ph,email:cred.user.email}));
+        } else { await signInWithEmailAndPassword(auth,$("aMail").value.trim(),$("aPass").value); }
+      }catch(err){ $("aErr").textContent="تأكد من البيانات: "+err.code; }
+    };
+
+    onAuthStateChanged(auth, async u => {
+      unsub.forEach(x=>x()); unsub=[]; me=u; myMem=null;
+      if(!u) return go("s1");
+      const gSnap = await getDoc(doc(db,"dijlah_group","main"));
+      grp = gSnap.exists()? gSnap.data() : null;
+      const mSnap = await getDoc(doc(db,"dijlah_members",u.uid));
+      if(mSnap.exists()){
+        myMem = mSnap.data(); enterChat();
+      } else {
+        go("s2"); ["jCreate","jInv","jReq"].forEach(x=>$(x).classList.add("hide"));
+        if(!grp){ $("jCreate").classList.remove("hide"); }
+        else {
+          $("jGName").textContent = grp.name;
+          const prof = JSON.parse(localStorage.getItem("dijlah_prof_"+u.uid)||"{}");
+          const invSnap = prof.phone ? await getDoc(doc(db,"dijlah_invites",prof.phone)) : null;
+          if(invSnap && invSnap.exists() && invSnap.data().status==="pending"){
+            $("jInv").classList.remove("hide");
+            $("jInvTxt").textContent = `${invSnap.data().by} دعاك تنضم لكروب ${grp.name}`;
+          } else {
+            $("jReq").classList.remove("hide");
+            onSnapshot(doc(db,"dijlah_requests",u.uid), rs => {
+              if(rs.exists()){
+                const st=rs.data().status;
+                $("reqSt").textContent = st==="pending"?"⏳ طلبك بانتظار الموافقة":st==="rejected"?"❌ انرفض طلبك":"✅ تم قبولك";
+                $("reqBtn").classList.toggle("hide", st==="pending");
+              } else { $("reqSt").textContent=""; $("reqBtn").classList.remove("hide"); }
+            });
+            onSnapshot(doc(db,"dijlah_members",u.uid), ms => { if(ms.exists()){ myMem=ms.data(); enterChat(); } });
+          }
+        }
+      }
+    });
+
+    window.createGrp = async () => {
+      const nm=$("gNameIn").value.trim()||"دجلة", prof=JSON.parse(localStorage.getItem("dijlah_prof_"+me.uid)||"{}");
+      const code=Math.random().toString(36).slice(2,8).toUpperCase();
+      await setDoc(doc(db,"dijlah_group","main"), {name:nm,code,ownerUid:me.uid});
+      await setDoc(doc(db,"dijlah_members",me.uid), {name:prof.name||"المالك",phone:prof.phone||"",email:me.email,role:"owner",muted:false,color:"#fde047",joinedAt:serverTimestamp()});
+      myMem = {name:prof.name||"المالك",role:"owner",muted:false}; grp={name:nm,code,ownerUid:me.uid};
+      enterChat();
+    };
+
+    window.ansInv = async ok => {
+      const prof = JSON.parse(localStorage.getItem("dijlah_prof_"+me.uid)||"{}");
+      await updateDoc(doc(db,"dijlah_invites",prof.phone), {status:ok?"accepted":"declined"});
+      if(ok){
+        const cols=["#60a5fa","#f472b6","#34d399","#fbbf24","#a78bfa"];
+        await setDoc(doc(db,"dijlah_members",me.uid), {name:prof.name||"عضو",phone:prof.phone,email:me.email,role:"member",muted:false,color:cols[Math.floor(Math.random()*cols.length)],joinedAt:serverTimestamp()});
+        myMem={name:prof.name||"عضو",role:"member",muted:false}; enterChat();
+      } else { toast("تم رفض الدعوة"); }
+    };
+
+    window.sendReq = async () => {
+      const prof = JSON.parse(localStorage.getItem("dijlah_prof_"+me.uid)||"{}");
+      await setDoc(doc(db,"dijlah_requests",me.uid), {uid:me.uid,name:prof.name||me.email,phone:prof.phone||"",email:me.email,src:joinCode?"رابط":"مباشر",status:"pending",at:serverTimestamp()});
+      toast("تم إرسال طلب الانضمام!");
+    };
+
+    function enterChat(){
+      go("s3");
+      unsub.push(onSnapshot(doc(db,"dijlah_group","main"), s => { if(s.exists()){ grp=s.data(); $("cGName").textContent=$("iGName").textContent=grp.name; $("newGName").value=grp.name; } }));
+      unsub.push(onSnapshot(collection(db,"dijlah_members"), s => {
+        mems={}; s.forEach(d=>mems[d.id]=d.data());
+        myMem = mems[me.uid]; if(!myMem) return logout();
+        const list = Object.entries(mems); $("cMCnt").textContent = list.length;
+        $("mBar").classList.toggle("hide", !!myMem.muted); $("mutedBar").classList.toggle("hide", !myMem.muted);
+        const mod = myMem.role==="owner"||myMem.role==="admin";
+        $("modTools").classList.toggle("hide", !mod);
+        $("goAdmBtn").classList.toggle("hide", myMem.role!=="owner");
+        renderMems(list, mod); renderMsgs();
+      }));
+      unsub.push(onSnapshot(query(collection(db,"dijlah_messages"),orderBy("at")), s => {
+        msgs = s.docs.map(d=>({id:d.id,...d.data()})); renderMsgs();
+      }));
+      unsub.push(onSnapshot(collection(db,"dijlah_reactions"), s => {
+        rxs={}; s.forEach(d=>{const r=d.data(); if(!rxs[r.mid])rxs[r.mid]={}; rxs[r.mid][r.emo]=(rxs[r.mid][r.emo]||0)+1;}); renderMsgs();
+      }));
+      if(myMem.role==="owner"||myMem.role==="admin"){
+        unsub.push(onSnapshot(collection(db,"dijlah_requests"), s => {
+          reqs = s.docs.map(d=>({id:d.id,...d.data()})).filter(r=>r.status==="pending");
+          $("reqBdg").textContent=reqs.length; $("reqBdg").classList.toggle("hide",!reqs.length);
+          $("reqsUI").innerHTML = reqs.length? reqs.map(r=>`<div class="row"><div><b>${esc(r.name)}</b><br><small>${esc(r.phone)}</small></div><div style="display:flex;gap:5px"><button class="btn bsm" onclick="appReq('${r.id}')">قبول</button><button class="btn bsm br" onclick="rejReq('${r.id}')">رفض</button></div></div>`).join("") : "<small style='color:var(--mt)'>لا توجد طلبات</small>";
+        }));
+      }
+      setPinUI();
+    }
+
+    const bdg = r => r.role==="owner"?`<span class="bdg b-own">👑 مالك</span>`:r.role==="admin"?`<span class="bdg b-adm">🛡️ مشرف</span>`:r.muted?`<span class="bdg b-mut">🔇 مكتوم</span>`:"";
+    function renderMsgs(){
+      const b=$("chatBox");
+      b.innerHTML = msgs.map(m=>{
+        const mine = m.uid===me.uid, u = mems[m.uid]||{name:m.name||"عضو",color:"#D4AF37",role:"member"};
+        const rx = rxs[m.id]? Object.entries(rxs[m.id]).map(([e,c])=>`<span class="rx">${e} ${c}</span>`).join(""):"";
+        return `<div class="msg ${mine?"me":"ot"}" onclick="openAct('${m.id}')">
+          ${mine?"":`<div style="font-size:.78rem;font-weight:800;color:${u.color};margin-bottom:3px">${esc(u.name)} ${bdg(u)}</div>`}
+          ${m.reply?`<div class="qt">${esc(m.reply)}</div>`:""}
+          ${m.txt?`<div>${esc(m.txt)}</div>`:""}
+          ${m.img?`<img class="mimg" src="${m.img}" alt=""/>`:""}
+          ${rx?`<div class="rxbar">${rx}</div>`:""}
+        </div>`;
+      }).join("");
+      b.scrollTop = b.scrollHeight;
+    }
+
+    window.sendMsg = async () => {
+      const txt=$("mTxt").value.trim(); if(!txt) return;
+      $("mTxt").value="";
+      await addDoc(collection(db,"dijlah_messages"), {uid:me.uid,name:myMem.name,txt,reply:replyTo,at:serverTimestamp()});
+      clrRpl();
+    };
+    $("mImg").onchange = e => {
+      const f=e.target.files[0]; if(!f) return;
+      const r=new FileReader();
+      r.onload=ev=>{const im=new Image();im.onload=()=>{const c=document.createElement("canvas"),s=480/Math.max(im.width,im.height,480);c.width=im.width*s;c.height=im.height*s;c.getContext("2d").drawImage(im,0,0,c.width,c.height);addDoc(collection(db,"dijlah_messages"),{uid:me.uid,name:myMem.name,img:c.toDataURL("image/jpeg",0.72),reply:replyTo,at:serverTimestamp()});clrRpl();};im.src=ev.target.result;};
+      r.readAsDataURL(f);
+    };
+
+    window.openAct = id => {
+      selMsg = msgs.find(x=>x.id===id); if(!selMsg) return;
+      const canDel = selMsg.uid===me.uid || myMem.role==="owner" || myMem.role==="admin";
+      $("delMBtn").classList.toggle("hide", !canDel);
+      $("emoRow").innerHTML = ["❤️","😂","👍","😮","😢","🔥"].map(e=>`<span style="cursor:pointer" onclick="react('${e}')">${e}</span>`).join("");
+      $("actPop").classList.add("on");
+    };
+    window.react = async e => { $("actPop").classList.remove("on"); await setDoc(doc(db,"dijlah_reactions",`${selMsg.id}_${me.uid}`),{mid:selMsg.id,emo:e}); };
+    window.doReply = () => { $("actPop").classList.remove("on"); replyTo=`${selMsg.name}: ${selMsg.txt||"صورة"}`; $("rplTxt").textContent="ترد على "+replyTo; $("rplBar").classList.remove("hide"); };
+    window.clrRpl = () => { replyTo=null; $("rplBar").classList.add("hide"); };
+    window.doCopy = () => { $("actPop").classList.remove("on"); navigator.clipboard.writeText(selMsg.txt||""); toast("تم النسخ"); };
+    window.doDel = async () => { $("actPop").classList.remove("on"); await deleteDoc(doc(db,"dijlah_messages",selMsg.id)); toast("تم الحذف"); };
+
+    function renderMems(list, mod){
+      $("memsUI").innerHTML = list.map(([id,m])=>`<div class="row">
+        <div style="display:flex;align-items:center;gap:9px"><div class="av">${esc(m.name)[0]||"ع"}</div><div><b>${esc(m.name)}</b> ${bdg(m)}<br><small style="color:var(--mt)">${esc(m.phone)}</small></div></div>
+        ${mod && m.role==="member" ? `<div style="display:flex;gap:5px"><button class="btn bsm bo" onclick="mute('${id}',${!m.muted})">${m.muted?"فك كتم":"كتم"}</button><button class="btn bsm br" onclick="kick('${id}')">طرد</button></div>`:""}
+      </div>`).join("");
+      if(myMem.role==="owner"){
+        $("admMems").innerHTML = list.filter(([,m])=>m.role!=="owner").map(([id,m])=>`<div class="row"><b>${esc(m.name)} ${bdg(m)}</b><button class="btn bsm bpp" onclick="setAdm('${id}','${m.role==="admin"?"member":"admin"}')">${m.role==="admin"?"إزالة إشراف":"تعيين مشرف"}</button></div>`).join("")||"<small>لا يوجد أعضاء</small>";
+        $("stM").textContent=list.length; $("stA").textContent=list.filter(([,m])=>m.role==="admin").length; $("stR").textContent=reqs.length;
+        const td=new Date().toDateString(); $("stT").textContent=msgs.filter(m=>m.at?.toDate?.().toDateString()===td).length;
+      }
+    }
+
+    window.sendInv = async () => {
+      const nm=$("invName").value.trim(), ph=$("invPh").value.trim().replace(/\s+/g,"");
+      if(!nm||!ph) return toast("اكتب الاسم والرقم");
+      await setDoc(doc(db,"dijlah_invites",ph), {name:nm,phone:ph,by:myMem.name,status:"pending",at:serverTimestamp()});
+      $("invName").value=$("invPh").value=""; toast("تم إرسال الدعوة!");
+    };
+    window.appReq = async id => {
+      const r=reqs.find(x=>x.id===id); if(!r) return;
+      await setDoc(doc(db,"dijlah_members",id), {name:r.name,phone:r.phone,email:r.email,role:"member",muted:false,color:"#60a5fa",joinedAt:serverTimestamp()});
+      await deleteDoc(doc(db,"dijlah_requests",id)); toast("تم قبول العضو!");
+    };
+    window.rejReq = async id => { await updateDoc(doc(db,"dijlah_requests",id),{status:"rejected"}); toast("تم الرفض"); };
+    window.mute = async (id,st) => { await updateDoc(doc(db,"dijlah_members",id),{muted:st}); toast(st?"تم كتم العضو":"تم فك الكتم"); };
+    window.kick = async id => { if(confirm("طرد العضو؟")){ await deleteDoc(doc(db,"dijlah_members",id)); toast("تم الطرد"); } };
+    window.setAdm = async (id,rl) => { await updateDoc(doc(db,"dijlah_members",id),{role:rl}); toast("تم تحديث الصلاحية"); };
+
+    const invUrl = () => `${location.origin}${location.pathname}?join=${grp?.code||"DJ"}`;
+    window.copyLink = () => { navigator.clipboard.writeText(invUrl()); toast("تم نسخ رابط الدعوة"); };
+    window.shareLink = () => { if(navigator.share) navigator.share({title:grp.name,text:"انضم لكروب دجلة",url:invUrl()}); else copyLink(); };
+
+    async function setPinUI(){
+      if(myMem?.role!=="owner") return;
+      const s = await getDoc(doc(db,"dijlah_admin","secret"));
+      $("pinTitle").textContent = s.exists()? "أدخل الرمز السري للوحة" : "عيّن رمزك السري (أول مرة)";
+    }
+    window.unlockAdm = async () => {
+      const p=$("pinIn").value; if(p.length<4) return $("pinErr").textContent="الرمز قصير جداً";
+      const h=await sha(p), ref=doc(db,"dijlah_admin","secret"), s=await getDoc(ref);
+      if(!s.exists()){ await setDoc(ref,{hash:h}); $("pinLock").classList.add("hide"); $("admUI").classList.remove("hide"); toast("تم تعيين الرمز السري"); }
+      else if(s.data().hash===h){ $("pinLock").classList.add("hide"); $("admUI").classList.remove("hide"); $("pinErr").textContent=""; }
+      else $("pinErr").textContent="الرمز السري غير صحيح!";
+    };
+    window.saveGName = async () => { const n=$("newGName").value.trim(); if(n){await updateDoc(doc(db,"dijlah_group","main"),{name:n});toast("تم تغيير الاسم");} };
+    window.regenCode = async () => { await updateDoc(doc(db,"dijlah_group","main"),{code:Math.random().toString(36).slice(2,8).toUpperCase()}); toast("تم تجديد رابط الدعوة"); };
+    window.clrInvs = async () => { const s=await getDocs(collection(db,"dijlah_invites")); for(const d of s.docs) if(d.data().status==="pending") await deleteDoc(d.ref); toast("تم إلغاء الدعوات المعلقة"); };
+    window.chgPin = async () => { const p=$("newPin").value; if(p.length<4)return toast("4 خانات على الأقل"); await setDoc(doc(db,"dijlah_admin","secret"),{hash:await sha(p)}); $("newPin").value=""; toast("تم تغيير الرمز السري"); };
+  </script>
+</body>
+</html>
