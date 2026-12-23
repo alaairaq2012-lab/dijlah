@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no" />
   <title>دجلة | كروبك الخاص</title>
   <meta name="theme-color" content="#0B0A14" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon.svg" />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root{--bg:#0B0A14;--gd:#D4AF37;--pp:#8B5CF6;--pk:#F472B6;--gl:rgba(255,255,255,.06);--br:rgba(212,175,55,.28);--tx:#f8fafc;--mt:#94a3b8}
@@ -57,6 +60,7 @@
 
   <section id="s1" class="scr on">
     <div class="w" style="justify-content:center">
+      <img src="icon.svg" alt="دجلة" style="width:82px;height:82px;margin:0 auto;border-radius:20px;box-shadow:0 0 24px rgba(212,175,55,.35)" />
       <div class="logo">دجلة</div>
       <div class="sub">كروبك الخاص، أنت تتحكم بمنو يدخل وشنو ينكتب</div>
       <div id="invNote" class="glass hide" style="text-align:center;border-color:var(--pk);color:#fbcfe8">سوّي حساب حتى ترسل طلب الانضمام للكروب</div>
@@ -73,6 +77,7 @@
           <div id="aErr" class="err"></div>
         </form>
       </div>
+      <button id="instBtn" class="btn bo hide" onclick="installApp()">📲 تثبيت «دجلة» كتطبيق على الهاتف</button>
       <div class="rights">إدارة وبرمجة وتطوير_علاء الجابري</div>
     </div>
   </section>
@@ -83,6 +88,7 @@
       <div id="jCreate" class="glass hide">
         <h3 style="color:var(--gd);margin-bottom:8px">👑 أنت أول عضو! أنشئ كروبك</h3>
         <input id="gNameIn" class="inp" value="دجلة" placeholder="اسم الكروب" />
+        <input id="ownNameIn" class="inp" value="علاء الجابري" placeholder="اسمك داخل الكروب" />
         <button class="btn" onclick="createGrp()">أنشئ الكروب وصير المالك</button>
       </div>
       <div id="jInv" class="glass hide" style="text-align:center">
@@ -197,6 +203,11 @@
     import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
     import { getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, addDoc, collection, onSnapshot, query, orderBy, getDocs, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
+    if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
+    let defP=null;
+    window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();defP=e;document.getElementById("instBtn")?.classList.remove("hide");});
+    window.installApp=async()=>{if(defP){defP.prompt();await defP.userChoice;defP=null;document.getElementById("instBtn")?.classList.add("hide");}};
+
     const app = initializeApp({apiKey:"AIzaSyADMBcNAELrAplKtFoj7ay5Wg5GpGpfiSY",authDomain:"iraq-medical.firebaseapp.com",projectId:"iraq-medical",storageBucket:"iraq-medical.firebasestorage.app",messagingSenderId:"907624796996",appId:"1:907624796996:web:69c3f381c66312168a7d11"});
     const auth = getAuth(app), db = getFirestore(app);
     const $ = id => document.getElementById(id);
@@ -258,11 +269,11 @@
     });
 
     window.createGrp = async () => {
-      const nm=$("gNameIn").value.trim()||"دجلة", prof=JSON.parse(localStorage.getItem("dijlah_prof_"+me.uid)||"{}");
+      const nm=$("gNameIn").value.trim()||"دجلة", onm=$("ownNameIn").value.trim(), prof=JSON.parse(localStorage.getItem("dijlah_prof_"+me.uid)||"{}");
       const code=Math.random().toString(36).slice(2,8).toUpperCase();
       await setDoc(doc(db,"dijlah_group","main"), {name:nm,code,ownerUid:me.uid});
-      await setDoc(doc(db,"dijlah_members",me.uid), {name:prof.name||"المالك",phone:prof.phone||"",email:me.email,role:"owner",muted:false,color:"#fde047",joinedAt:serverTimestamp()});
-      myMem = {name:prof.name||"المالك",role:"owner",muted:false}; grp={name:nm,code,ownerUid:me.uid};
+      await setDoc(doc(db,"dijlah_members",me.uid), {name:onm||prof.name||"علاء الجابري",phone:prof.phone||"",email:me.email,role:"owner",muted:false,color:"#fde047",joinedAt:serverTimestamp()});
+      myMem = {name:onm||prof.name||"علاء الجابري",role:"owner",muted:false}; grp={name:nm,code,ownerUid:me.uid};
       enterChat();
     };
 
