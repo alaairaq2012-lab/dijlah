@@ -1,0 +1,19 @@
+{
+  "name": "دجلة | كروبك الخاص",
+  "short_name": "دجلة",
+  "start_url": "/dijlah/",
+  "scope": "/dijlah/",
+  "display": "standalone",
+  "background_color": "#0B0A14",
+  "theme_color": "#0B0A14",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "192x192 512x512 any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
