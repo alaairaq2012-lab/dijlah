@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no" />
   <title>دجلة | كروبك الخاص</title>
   <meta name="theme-color" content="#0B0A14" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="دجلة" />
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/svg+xml" href="icon.svg" />
   <link rel="apple-touch-icon" href="icon.svg" />
@@ -20,7 +23,7 @@
     .sub{text-align:center;color:var(--mt);font-size:.88rem;font-weight:700}
     .inp{width:100%;padding:11px 13px;border-radius:14px;border:1px solid rgba(255,255,255,.16);background:rgba(15,13,28,.88);color:#fff;font-family:inherit;margin-bottom:9px;outline:none}
     .inp:focus{border-color:var(--gd)}
-    .btn{width:100%;padding:11px;border:none;border-radius:14px;font-family:inherit;font-weight:800;font-size:.88rem;cursor:pointer;color:#0B0A14;background:linear-gradient(135deg,#fde047,#D4AF37)}
+    .btn{width:100%;padding:11px;border:none;border-radius:14px;font-family:inherit;font-weight:800;font-size:.86rem;cursor:pointer;color:#0B0A14;background:linear-gradient(135deg,#fde047,#D4AF37);display:inline-flex;align-items:center;justify-content:center;gap:5px}
     .bpp{background:linear-gradient(135deg,var(--pp),var(--pk));color:#fff}
     .bsm{width:auto;padding:6px 11px;font-size:.78rem;border-radius:10px}
     .bo{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.22)}
@@ -44,11 +47,12 @@
     .bar-in{max-width:540px;margin:0 auto;display:flex;gap:7px;align-items:center}
     .cbtn{width:42px;height:42px;border-radius:50%;border:none;display:grid;place-items:center;cursor:pointer;flex-shrink:0;font-size:1.1rem}
     .row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:14px;margin-bottom:8px}
-    .sgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.st{background:rgba(255,255,255,.05);border:1px solid var(--br);border-radius:14px;padding:12px;text-align:center}
-    .st b{font-size:1.4rem;color:var(--gd);display:block}
+    .sgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.st{background:rgba(255,255,255,.05);border:1px solid var(--br);border-radius:14px;padding:12px;text-align:center}.st b{font-size:1.4rem;color:var(--gd);display:block}
+    .g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .istep{background:rgba(255,255,255,.06);border:1px solid var(--br);border-radius:12px;padding:10px;margin-bottom:8px;font-size:.86rem;font-weight:700;text-align:right}
     .rights{text-align:center;font-size:.8rem;font-weight:800;background:linear-gradient(135deg,#fde047,#D4AF37,#F472B6);-webkit-background-clip:text;color:transparent;padding:8px 0}
     .pulse{animation:pls 1.6s infinite}@keyframes pls{0%,100%{opacity:1}50%{opacity:.55}}
-    .actpop{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;z-index:99;padding:16px}.actpop.on{display:flex}
+    .actpop{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;z-index:99;padding:16px}.actpop.on{display:flex}
     .tst{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:var(--gd);color:#0B0A14;padding:9px 16px;border-radius:999px;font-weight:800;display:none;z-index:120}.tst.on{display:block}
     .err{color:#fca5a5;font-size:.84rem;font-weight:700;margin-top:6px;text-align:center}
     .hide{display:none!important}
@@ -71,7 +75,10 @@
           <div id="aErr" class="err"></div>
         </form>
       </div>
-      <a class="btn bo" style="text-align:center;text-decoration:none" href="https://github.com/alaairaq2012-lab/dijlah/releases/download/v1.0/dijlah.apk" target="_blank" rel="noopener noreferrer">📲 تحميل تطبيق الأندرويد (APK)</a>
+      <div class="g2">
+        <a class="btn bo" style="text-decoration:none" href="https://github.com/alaairaq2012-lab/dijlah/releases/download/v1.0/dijlah.apk" target="_blank" rel="noopener noreferrer">⬇️ للأندرويد APK</a>
+        <button class="btn bo" onclick="openIos()">🍎 تثبيت للآيفون</button>
+      </div>
       <div class="rights">إدارة وبرمجة وتطوير_علاء الجابري</div>
     </div>
   </section>
@@ -87,7 +94,7 @@
       </div>
       <div id="jInv" class="glass hide" style="text-align:center">
         <h3 id="jInvTxt" style="color:var(--gd);margin-bottom:12px"></h3>
-        <div style="display:flex;gap:8px"><button class="btn" onclick="ansInv(true)">قبول</button><button class="btn br" onclick="ansInv(false)">رفض</button></div>
+        <div class="g2"><button class="btn" onclick="ansInv(true)">قبول</button><button class="btn br" onclick="ansInv(false)">رفض</button></div>
       </div>
       <div id="jReq" class="glass hide" style="text-align:center">
         <h3 style="margin-bottom:10px">الانضمام إلى <span id="jGName" style="color:var(--gd)">دجلة</span></h3>
@@ -125,15 +132,16 @@
         <h2 id="iGName" style="color:var(--gd)">دجلة</h2><small style="color:#e2e8f0">كروبك الخاص — محادثة جماعية محمية</small>
       </div>
       <div class="glass">
-        <h4 style="color:var(--gd);margin-bottom:8px">🔗 دعوة وتحميل التطبيق للفيس وماسنجر</h4>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px">
+        <h4 style="color:var(--gd);margin-bottom:8px">🔗 دعوة وتحميل التطبيق (أندرويد وآيفون)</h4>
+        <div class="g2" style="margin-bottom:8px">
           <button class="btn bpp" onclick="shareLink()">📤 مشاركة الدعوة</button>
           <button class="btn bo" onclick="copyLink()">📋 نسخ رابط الويب</button>
         </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-          <a class="btn" style="text-align:center;text-decoration:none" href="https://github.com/alaairaq2012-lab/dijlah/releases/download/v1.0/dijlah.apk" target="_blank" rel="noopener noreferrer">⬇️ تحميل التطبيق APK</a>
-          <button class="btn bo" onclick="copyApk()">📋 نسخ رابط APK</button>
+        <div class="g2" style="margin-bottom:8px">
+          <a class="btn" style="text-decoration:none" href="https://github.com/alaairaq2012-lab/dijlah/releases/download/v1.0/dijlah.apk" target="_blank" rel="noopener noreferrer">⬇️ للأندرويد APK</a>
+          <button class="btn bo" onclick="openIos()">🍎 تثبيت للآيفون</button>
         </div>
+        <button class="btn bo" onclick="copyApk()">📋 نسخ رابط تحميل APK</button>
       </div>
       <div id="modTools" class="hide" style="display:grid;gap:12px">
         <div class="glass">
@@ -190,6 +198,17 @@
       </div>
     </div>
   </div>
+
+  <div id="iosPop" class="actpop" onclick="if(event.target===this)this.classList.remove('on')">
+    <div class="glass" style="width:min(360px,100%);text-align:center">
+      <h3 style="color:var(--gd);margin-bottom:10px">🍎 تثبيت «دجلة» على الآيفون</h3>
+      <div class="istep">1️⃣ افتح الرابط في متصفح <b>Safari</b>.</div>
+      <div class="istep">2️⃣ اضغط أيقونة المشاركة <b>⬆️</b> بالأسفل.</div>
+      <div class="istep">3️⃣ اختر <b>«إضافة إلى الشاشة الرئيسية»</b> ثم <b>«إضافة»</b>.</div>
+      <button class="btn bpp" onclick="copyLink();$('iosPop').classList.remove('on')">📋 نسخ الرابط للفتح في Safari</button>
+    </div>
+  </div>
+
   <div id="tst" class="tst"></div>
 
   <script type="module">
@@ -209,6 +228,7 @@
 
     let isUp=false, me=null, myMem=null, grp=null, mems={}, msgs=[], rxs={}, reqs=[], selMsg=null, replyTo=null, unsub=[];
     window.go = id => {document.querySelectorAll(".scr").forEach(s=>s.classList.remove("on"));$(id).classList.add("on");};
+    window.openIos = () => $("iosPop").classList.add("on");
     window.authMode = m => {isUp=!!m;$("tIn").classList.toggle("on",!isUp);$("tUp").classList.toggle("on",isUp);$("upF").classList.toggle("hide",!isUp);$("aBtn").textContent=isUp?"إنشاء حساب":"دخول";};
     window.logout = () => {unsub.forEach(u=>u());unsub=[];signOut(auth);};
 
@@ -349,11 +369,11 @@
     window.setAdm = async (id,rl) => { await updateDoc(doc(db,"dijlah_members",id),{role:rl}); toast("تم تحديث الصلاحية"); };
 
     const invUrl = () => `${location.origin}${location.pathname}?join=${grp?.code||"DJ"}`;
-    window.copyLink = () => { navigator.clipboard.writeText(invUrl()); toast("تم نسخ رابط الويب"); };
+    window.copyLink = () => { navigator.clipboard.writeText(invUrl()); toast("تم نسخ الرابط"); };
     window.copyApk = () => { navigator.clipboard.writeText(APK_URL); toast("تم نسخ رابط تحميل الـ APK"); };
     window.shareLink = () => {
-      const txt = `انضم لكروب «${grp?.name||"دجلة"}» الخاص\n📲 تحميل التطبيق للأندرويد (APK):\n${APK_URL}\n🌐 أو من المتصفح:\n${invUrl()}`;
-      if(navigator.share) navigator.share({title:grp?.name||"دجلة",text:txt}); else { navigator.clipboard.writeText(txt); toast("تم نسخ رسالة الدعوة كاملة مع رابط APK!"); }
+      const txt = `انضم لكروب «${grp?.name||"دجلة"}» الخاص\n📲 للأندرويد (APK):\n${APK_URL}\n🍎 للآيفون والمتصفح (Safari):\n${invUrl()}`;
+      if(navigator.share) navigator.share({title:grp?.name||"دجلة",text:txt}); else { navigator.clipboard.writeText(txt); toast("تم نسخ رسالة الدعوة كاملة!"); }
     };
 
     async function setPinUI(){ if(myMem?.role!=="owner") return; const s=await getDoc(doc(db,"dijlah_admin","secret")); $("pinTitle").textContent=s.exists()?"أدخل الرمز السري للوحة":"عيّن رمزك السري (أول مرة)"; }
